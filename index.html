@@ -162,66 +162,65 @@
     <!-- VISTA PRINCIPAL (HOME) -->
     <main id="home-view">
         <!-- HERO PRINCIPAL -->
-        <section class="pt-28 pb-16 md:pt-24 md:pb-0 lg:pt-24 lg:pb-0 bg-ink text-white overflow-hidden">
+        <section class="pt-28 pb-16 lg:pt-36 lg:pb-24 bg-ink text-white overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 md:grid-cols-12 items-start md:items-center gap-y-6 md:gap-x-4 lg:gap-x-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
 
-                    <!-- Titular (superpuesto únicamente sobre la imagen en móvil; parte superior izquierda en escritorio) -->
-                    <div class="col-start-1 row-start-1 self-end pb-4 z-20 md:pb-0 md:pt-6 lg:pt-10 md:pr-4 lg:pr-8 md:z-10 md:col-span-7 md:col-start-1 md:row-start-1 md:self-end space-y-5 pointer-events-none md:pointer-events-auto">
-                        <div class="hidden md:inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent">
-                            <span>•</span>
-                            <span>Estrategia digital y contenido en Argentina y la región</span>
-                        </div>
-
-                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.6rem] leading-[1.28] lg:leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(1,64,109,0.95)] md:drop-shadow-none">
-                            Marketing que conecta. Marketing que convierte. <span class="text-accent">Marketing que vende.</span>
-                        </h1>
-                    </div>
-
-                    <!-- Imagen Hero nítida (sin capas oscuras encima; ocupa el alto vertical en escritorio sin deformarse) -->
-                    <div class="col-start-1 row-start-1 relative z-10 md:col-span-5 md:col-start-8 md:row-start-1 md:row-span-2 flex justify-center md:self-end md:-mb-2">
-                        <div class="w-full max-w-sm md:max-w-md lg:max-w-full flex items-end justify-center animate-float">
-                            <img
-                                src="/assets/aistudio/mariahero.png"
-                                alt="María Antonieta Eljuri - Fundadora de Innova.ar"
-                                class="w-full max-w-[320px] sm:max-w-[360px] md:max-w-full md:w-auto h-auto max-h-[420px] sm:max-h-[450px] md:max-h-none md:h-[440px] lg:h-[570px] xl:h-[630px] object-contain object-bottom"
-                            >
-                        </div>
-                    </div>
-
-                    <!-- Párrafo descriptivo y botones (debajo de la imagen en móvil; parte inferior izquierda en escritorio) -->
-                    <div class="col-start-1 row-start-2 md:pb-12 lg:pb-16 md:pr-4 lg:pr-8 md:col-span-7 md:col-start-1 md:row-start-2 md:self-start space-y-6">
-                        <div class="inline-flex md:hidden items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
-                            <span>•</span>
-                            <span>Estrategia digital y contenido en Argentina y la región</span>
-                        </div>
-
-                        <p class="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
-                            <strong class="text-white">Innova.ar</strong> es el sistema de marketing digital y contenido fundado por <strong class="text-white">María Antonieta Eljuri</strong>. Durante más de 7 años combinamos estrategia, creatividad, tecnología y ejecución para convertir seguidores y visitas en clientes reales.
-                        </p>
-
-                        <div class="flex flex-wrap items-center gap-4">
-                            <a href="https://wa.me/5491125953981?text=Hola%20Mar%C3%ADa%20Antonieta%2C%20quiero%20agendar%20mi%20consultor%C3%ADa%20gratuita%20de%2030%20minutos%20con%20Innova.ar" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-white font-semibold text-sm sm:text-base hover:bg-accent-hover transition-all duration-300 shadow-float hover:-translate-y-0.5">
-                                <span>💬</span> Consultoría gratuita de 30 min
-                            </a>
-                            <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm sm:text-base hover:bg-white hover:text-ink transition-all duration-300">
-                                Ver servicios
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Tarjeta Fundadora y tarjetas flotantes (ocultas en móvil; sobre la foto con z-30 y sin cortes en escritorio) -->
-                    <div class="hidden md:flex col-start-1 row-start-3 relative z-30 md:col-span-5 md:col-start-8 md:row-start-1 md:row-span-2 justify-center md:self-end md:pointer-events-none">
-                        <div class="w-full max-w-sm md:max-w-md lg:max-w-full md:h-[440px] lg:h-[570px] xl:h-[630px] md:relative flex flex-col items-center gap-3 md:block">
-                            <div class="md:absolute md:bottom-6 md:left-0 lg:bottom-8 lg:left-2 md:z-30 md:pointer-events-auto">
-                                <div class="bg-white text-ink px-4 py-2.5 rounded-2xl shadow-soft border border-warm-border inline-flex flex-col whitespace-nowrap">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-tech">Fundadora</span>
-                                    <span class="font-display font-extrabold text-sm text-ink">María Antonieta Eljuri</span>
-                                </div>
+                    <!-- Columna izquierda (Textos: en móvil el titular va sobre la imagen y el resto debajo; en tablet/escritorio bloque completo a la izquierda) -->
+                    <div class="contents md:block md:col-start-1 md:col-end-7 lg:col-end-8 md:row-start-1 md:space-y-6">
+                        <div class="col-start-1 row-start-1 self-end pb-4 z-20 md:pb-0 md:z-auto space-y-5 pointer-events-none md:pointer-events-auto">
+                            <div class="hidden md:inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent">
+                                <span>•</span>
+                                <span>Estrategia digital y contenido en Argentina y la región</span>
                             </div>
 
-                            <div class="flex flex-wrap justify-center gap-2.5 md:block">
-                                <div class="flex items-center gap-2.5 whitespace-nowrap md:absolute md:top-6 md:left-0 lg:top-10 lg:left-0 md:z-30 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-1 md:pointer-events-auto">
+                            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.5rem] leading-[1.28] lg:leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(1,64,109,0.95)] md:drop-shadow-none">
+                                Marketing que conecta. Marketing que convierte. <span class="text-accent">Marketing que vende.</span>
+                            </h1>
+                        </div>
+
+                        <div class="col-start-1 row-start-2 space-y-6">
+                            <div class="inline-flex md:hidden items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent">
+                                <span>•</span>
+                                <span>Estrategia digital y contenido en Argentina y la región</span>
+                            </div>
+
+                            <p class="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
+                                <strong class="text-white">Innova.ar</strong> es el sistema de marketing digital y contenido fundado por <strong class="text-white">María Antonieta Eljuri</strong>. Durante más de 7 años combinamos estrategia, creatividad, tecnología y ejecución para convertir seguidores y visitas en clientes reales.
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="https://wa.me/5491125953981?text=Hola%20Mar%C3%ADa%20Antonieta%2C%20quiero%20agendar%20mi%20consultor%C3%ADa%20gratuita%20de%2030%20minutos%20con%20Innova.ar" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-accent text-white font-semibold text-sm sm:text-base hover:bg-accent-hover transition-all duration-300 shadow-float hover:-translate-y-0.5">
+                                    <span>💬</span> Consultoría gratuita de 30 min
+                                </a>
+                                <a href="#servicios" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 border border-white/25 text-white font-semibold text-sm sm:text-base hover:bg-white hover:text-ink transition-all duration-300">
+                                    Ver servicios
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha (Foto + círculo verde + badges al medio a la derecha) -->
+                    <div class="col-start-1 row-start-1 md:col-start-7 lg:col-start-8 md:col-end-13 md:row-start-1 relative flex justify-center md:justify-end items-center">
+                        <div class="relative w-full max-w-sm md:max-w-[440px] lg:max-w-[480px] xl:max-w-[500px]">
+                            <div class="relative z-10 flex justify-center md:justify-end animate-float">
+                                <img
+                                    src="/assets/aistudio/mariahero.png"
+                                    alt="María Antonieta Eljuri - Fundadora de Innova.ar"
+                                    class="w-full h-auto max-h-[420px] sm:max-h-[450px] lg:max-h-[500px] object-contain"
+                                >
+                            </div>
+
+                            <!-- Tarjeta Fundadora y tarjetas flotantes (ocultas en móvil; alrededor de la foto con z-30 en tablet/escritorio) -->
+                            <div class="hidden md:block absolute inset-0 z-30 pointer-events-none">
+                                <div class="absolute bottom-2 left-0 xl:left-2 pointer-events-auto">
+                                    <div class="bg-white text-ink px-4 py-2.5 rounded-2xl shadow-soft border border-warm-border inline-flex flex-col whitespace-nowrap">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-tech">Fundadora</span>
+                                        <span class="font-display font-extrabold text-sm text-ink">María Antonieta Eljuri</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2.5 whitespace-nowrap absolute top-4 left-0 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-1 pointer-events-auto">
                                     <span class="w-8 h-8 rounded-xl bg-accent/15 text-accent font-display font-extrabold text-xs flex items-center justify-center shrink-0">+7</span>
                                     <div class="leading-tight">
                                         <p class="text-[10px] font-bold uppercase tracking-wider text-tech">Experiencia</p>
@@ -229,7 +228,7 @@
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-2.5 whitespace-nowrap md:absolute md:top-20 md:right-0 lg:top-28 lg:right-0 md:z-30 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-2 md:pointer-events-auto">
+                                <div class="flex items-center gap-2.5 whitespace-nowrap absolute top-12 right-0 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-2 pointer-events-auto">
                                     <span class="w-2.5 h-2.5 rounded-full bg-tech shrink-0"></span>
                                     <div class="leading-tight">
                                         <p class="text-[10px] font-bold uppercase tracking-wider text-accent">Sistema integral</p>
@@ -237,21 +236,21 @@
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-2 whitespace-nowrap md:absolute md:top-40 md:left-0 lg:top-52 lg:left-0 xl:top-56 md:z-30 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-2 md:pointer-events-auto">
+                                <div class="flex items-center gap-2 whitespace-nowrap absolute top-44 left-0 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-2 pointer-events-auto">
                                     <span class="w-7 h-7 rounded-xl bg-tech/15 text-tech flex items-center justify-center shrink-0">
                                         <i data-lucide="compass" class="w-4 h-4"></i>
                                     </span>
                                     <span class="font-display font-bold text-xs text-ink">Estrategias</span>
                                 </div>
 
-                                <div class="flex items-center gap-2 whitespace-nowrap md:absolute md:top-56 md:right-0 lg:top-72 lg:right-0 xl:top-80 md:z-30 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float md:pointer-events-auto">
+                                <div class="flex items-center gap-2 whitespace-nowrap absolute top-52 right-0 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float pointer-events-auto">
                                     <span class="w-7 h-7 rounded-xl bg-ink/10 text-ink flex items-center justify-center shrink-0">
                                         <i data-lucide="globe" class="w-4 h-4"></i>
                                     </span>
                                     <span class="font-display font-bold text-xs text-ink">Páginas Web</span>
                                 </div>
 
-                                <div class="flex items-center gap-2 whitespace-nowrap md:absolute md:bottom-20 md:right-0 lg:bottom-14 lg:right-0 xl:bottom-16 md:z-30 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-1 md:pointer-events-auto">
+                                <div class="flex items-center gap-2 whitespace-nowrap absolute bottom-14 right-0 bg-white/95 backdrop-blur-sm text-ink px-3.5 py-2 rounded-2xl shadow-soft border border-warm-border animate-float-1 pointer-events-auto">
                                     <span class="w-7 h-7 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
                                         <i data-lucide="trending-up" class="w-4 h-4"></i>
                                     </span>
