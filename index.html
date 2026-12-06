@@ -99,12 +99,14 @@
     <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-md border-b border-warm-border/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <a href="#" onclick="navigateToHome(event)" class="flex items-center gap-2 group">
-                    <span class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center font-display font-extrabold text-lg group-hover:bg-accent transition-colors">
-                        I.
-                    </span>
-                    <span class="font-display font-extrabold text-xl tracking-tight text-ink">
-                        Innova<span class="text-accent">.ar</span>
+                <a href="/" onclick="navigateToHome(event)" class="inline-flex items-center gap-2.5 shrink-0">
+                    <img
+                        src="/assets/aistudio/logo.png"
+                        alt="Innova.ar - María Antonieta Eljuri"
+                        class="h-9 w-auto object-contain rounded-lg"
+                    >
+                    <span class="text-xl font-bold tracking-tight text-[#0B3B60]">
+                        Innova<span class="text-[#FF6B00]">.ar</span>
                     </span>
                 </a>
 
@@ -1193,6 +1195,8 @@
                 id: "seo-geo",
                 icon: "search-check",
                 title: "SEO y GEO",
+                image: "/assets/aistudio/mariaseoygeo.png",
+                imageAlt: "SEO y GEO - Posicionamiento en Google e IA",
                 headline: "SEO y GEO: que te encuentren en Google y en las respuestas de la IA",
                 intro: "Cada vez más personas buscan en Google y le preguntan directo a un asistente de inteligencia artificial. Innova.ar trabaja el SEO tradicional y el GEO (posicionamiento en respuestas de IA) para que tu marca aparezca en ambos lugares.",
                 sections: [
@@ -1713,8 +1717,8 @@
                         <div class="lg:col-span-4">
                             <div class="w-full max-w-xs mx-auto aspect-[4/5] rounded-3xl bg-cream border border-warm-border overflow-hidden shadow-card">
                                 <img
-                                    src="/assets/aistudio/mariamarketing2.png"
-                                    alt="María Antonieta Eljuri - ${s.title} en Innova.ar"
+                                    src="${s.image || '/assets/aistudio/mariamarketing2.png'}"
+                                    alt="${s.imageAlt || `María Antonieta Eljuri - ${s.title} en Innova.ar`}"
                                     class="w-full h-full object-cover object-top rounded-3xl"
                                 >
                             </div>
