@@ -1,0 +1,6 @@
+{
+  "name": "Innova.ar",
+  "description": "Estrategia digital y contenido que convierte seguidores en clientes reales para tu negocio. Fundada por María Antonieta Eljuri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
