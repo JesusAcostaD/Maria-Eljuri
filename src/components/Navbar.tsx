@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { BRAND_IDENTITY } from '../data/editorialContent';
+import { BRAND_CHANNELS, BRAND_IDENTITY } from '../data/editorialContent';
 
+// Enlaces limpios de navegación orientados al flujo de conversión
 const NAV_ITEMS = [
   { label: 'Inicio', href: '#inicio' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
-  { label: 'Qué hago', href: '#que-hago' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Mi universo', href: '#mi-universo' },
+  { label: 'Diagnóstico', href: '#diagnostico' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Proceso', href: '#proceso' },
+  { label: 'Casos', href: '#proyectos' },
   { label: 'Contacto', href: '#contacto' },
 ];
 
@@ -17,10 +18,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-[var(--color-marfil)]/95 backdrop-blur-md border-b border-[var(--color-taupe)]/35">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
-        {/* Zona 1: Logotipo tipográfico Manrope */}
+        {/* Logotipo tipográfico oficial en Manrope */}
         <a
           href="#inicio"
-          className="flex flex-col justify-center whitespace-nowrap shrink-0 group"
+          className="flex flex-col justify-center whitespace-nowrap shrink-0"
         >
           <span className="font-display text-base sm:text-lg font-bold tracking-[0.06em] text-[var(--color-carbon)] leading-none">
             {BRAND_IDENTITY.name}
@@ -30,7 +31,7 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Zona 2: Navegación en Manrope */}
+        {/* Navegación de escritorio */}
         <nav
           aria-label="Navegación principal"
           className="hidden lg:flex items-center gap-7 font-display text-sm font-medium text-[var(--color-carbon)]/80"
@@ -46,13 +47,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Zona 3: Acción primaria en Bordó suave */}
+        {/* CTA principal de cabecera */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#contacto"
+            href={BRAND_CHANNELS.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-xs font-semibold tracking-wide hover:bg-[var(--color-bordo-hover)] transition-colors duration-200 whitespace-nowrap shrink-0"
           >
-            Contacto directo
+            Agenda un diagnóstico
           </a>
 
           <button
@@ -82,11 +85,13 @@ export function Navbar() {
           ))}
           <div className="pt-3">
             <a
-              href="#contacto"
+              href={BRAND_CHANNELS.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               className="inline-flex w-full items-center justify-center px-5 py-3 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-sm font-semibold"
             >
-              Contacto directo
+              Agenda un diagnóstico
             </a>
           </div>
         </div>

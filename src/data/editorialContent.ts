@@ -1,14 +1,28 @@
-export interface PillarItem {
+// Datos centrales de la landing de consultoría estratégica y CRO de María Eljuri.
+// Los bloques sin datos reales verificados usan marcadores explícitos [A COMPLETAR] / [CASO REAL] / [TESTIMONIO REAL].
+
+export interface DiagnosticSignal {
+  id: number;
+  text: string;
+}
+
+export interface ResultService {
   number: string;
   title: string;
-  kicker: string;
-  summary: string;
-  focus: string[];
+  problemSolved: string;
+  targetOutcome: string;
+  ctaLabel: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
 }
 
 export interface ProjectCase {
   id: string;
-  category: 'negocios' | 'estrategia' | 'influencers';
+  category: 'diagnostico' | 'contenido' | 'seguimiento';
   categoryLabel: string;
   title: string;
   subtitle: string;
@@ -19,7 +33,13 @@ export interface ProjectCase {
   externalLabel: string;
   imageSrc?: string;
   imageAlt?: string;
-  isPendingData: boolean;
+}
+
+export interface TestimonialSlot {
+  id: string;
+  quote: string;
+  author: string;
+  companyLogoLabel: string;
 }
 
 export interface UniverseItem {
@@ -39,111 +59,198 @@ export const BRAND_IDENTITY = {
 };
 
 export const BRAND_CHANNELS = {
+  whatsappBase: 'https://wa.me/5491125953981',
   whatsappUrl:
-    'https://wa.me/5491125953981?text=Hola%20Mar%C3%ADa%2C%20vi%20tu%20sitio%20web%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto.',
+    'https://wa.me/5491125953981?text=Hola%20Mar%C3%ADa%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20para%20revisar%20mi%20embudo%20y%20proceso%20comercial.',
+  whatsappAuditUrl:
+    'https://wa.me/5491125953981?text=Hola%20Mar%C3%ADa%2C%20quiero%20solicitar%20una%20auditor%C3%ADa%20de%20mi%20marketing%20y%20proceso%20comercial.',
   whatsappDisplay: '+54 9 11 2595-3981',
   instagramLabel: '@[A COMPLETAR — usuario oficial de María Eljuri]',
   emailLabel: '[A COMPLETAR — correo oficial de María Eljuri]',
   locationLabel: 'Buenos Aires, Argentina · Consultoría en la región',
 };
 
-export const PILLARS: PillarItem[] = [
+// 8 señales exactas para la sección interactiva de autodiagnóstico
+export const DIAGNOSTIC_SIGNALS: DiagnosticSignal[] = [
+  { id: 1, text: 'Recibes consultas, pero pocas terminan en ventas.' },
+  { id: 2, text: 'Te preguntan el precio y después desaparecen.' },
+  { id: 3, text: 'El seguimiento depende de cada vendedor.' },
+  { id: 4, text: 'Hay prospectos, pero no sabes exactamente dónde se pierden.' },
+  { id: 5, text: 'La dirección comercial está absorbida por la operación.' },
+  { id: 6, text: 'El equipo trabaja mucho, pero la meta no avanza.' },
+  { id: 7, text: 'No existe un proceso comercial claramente definido.' },
+  { id: 8, text: 'Tus publicaciones generan interacción, pero no oportunidades reales.' },
+];
+
+export const STAGNATION_STAGES = [
+  {
+    number: '01',
+    title: 'Atracción',
+    description:
+      'Cuando el mensaje atrae curiosos en lugar de compradores, el volumen sube pero la calidad de las consultas cae.',
+  },
+  {
+    number: '02',
+    title: 'Calificación',
+    description:
+      'Sin filtros ni criterios previos, tu equipo dedica tiempo a responder presupuestos que nunca estuvieron listos para cerrar.',
+  },
+  {
+    number: '03',
+    title: 'Seguimiento',
+    description:
+      'Si el seguimiento depende del ánimo o la memoria de cada persona, las oportunidades tibias se enfrían en silencio.',
+  },
+  {
+    number: '04',
+    title: 'Cierre',
+    description:
+      'Sin un recorrido claro hacia la decisión, la conversación termina en "lo pienso" o desaparece después del precio.',
+  },
+];
+
+export const STAGNATION_MICROCOPY = [
+  '“No necesitas más contenido, necesitas claridad.”',
+  '“No se trata de trabajar más, sino de saber dónde se pierde la venta.”',
+  '“Primero diagnosticamos, luego proponemos.”',
+];
+
+// Servicios orientados a resultado: cada uno responde problema y resultado
+export const RESULT_SERVICES: ResultService[] = [
   {
     number: '01.',
-    title: 'Estrategia y creatividad',
-    kicker: 'Identidad · Dirección · Criterio comercial',
-    summary:
-      'Transformo ideas iniciales en propuestas claras y accionables. Trabajo desde la detección de oportunidades hasta la arquitectura de marca y el relato comercial para impulsar crecimiento real.',
-    focus: [
-      'Posicionamiento estratégico y propuesta de valor',
-      'Dirección creativa con enfoque empresarial y coherencia visual',
-      'Lectura de mercado y diferenciación competitiva',
-    ],
+    title: 'Diagnóstico de embudo y proceso comercial',
+    problemSolved:
+      'Resuelve la ceguera operativa cuando entran consultas pero no sabes en qué paso se enfrían o abandonan el proceso.',
+    targetOutcome:
+      'Busca darte un mapa claro de cuellos de botella, métricas base y prioridades inmediatas antes de invertir más tiempo o pauta.',
+    ctaLabel: 'Solicita una auditoría',
   },
   {
     number: '02.',
-    title: 'Negocios digitales',
-    kicker: 'Ecosistemas · Tecnología · Ejecución',
-    summary:
-      'Diseño e implemento soluciones digitales pensadas para escalar con orden. Integro producto, presencia web, posicionamiento orgánico y conversión sin fórmulas genéricas.',
-    focus: [
-      'Consultoría estratégica para proyectos y marcas digitales',
-      'Ecosistemas web y embudos orientados a oportunidades comerciales',
-      '[A COMPLETAR — iniciativas y desarrollos propios activos]',
-    ],
+    title: 'Estrategia de contenido y publicaciones con intención de venta',
+    problemSolved:
+      'Resuelve el publicar "para estar presente" con likes e interacción que no se traducen en conversaciones comerciales.',
+    targetOutcome:
+      'Busca alinear cada pieza de contenido con objeciones reales, posicionamiento de valor y llamados concretos a consulta.',
+    ctaLabel: 'Hablemos de tu embudo',
   },
   {
     number: '03.',
-    title: 'Influencers y marcas',
-    kicker: 'Alianzas · Talento · Campañas',
-    summary:
-      'Articulo colaboraciones estratégicas entre creadores, referentes y empresas desde la afinidad real. Superviso dirección creativa y objetivos para generar impacto medible.',
-    focus: [
-      'Curaduría de alianzas entre talentos y marcas',
-      'Dirección conceptual y guionado de campañas con rostro humano',
-      '[A COMPLETAR — detalle de colaboraciones o red de talentos]',
-    ],
+    title: 'Procesos de seguimiento y calificación de prospectos',
+    problemSolved:
+      'Resuelve la dependencia individual de cada vendedor y la pérdida de oportunidades después de enviar un precio o propuesta.',
+    targetOutcome:
+      'Busca estandarizar etapas, criterios de calificación y cadencias de seguimiento para elevar la tasa de cierre.',
+    ctaLabel: 'Quiero revisar mi caso',
   },
   {
     number: '04.',
-    title: 'Mi mundo',
-    kicker: 'Cultura visual · Viajes · Detrás de escena',
-    summary:
-      'Un registro cercano de lo que alimenta mi perspectiva: ciudades, arquitectura, mesas de trabajo, aprendizajes de negocio y procesos creativos fuera de agenda.',
-    focus: [
-      'Referencias estéticas, espacios y cultura contemporánea',
-      'Reflexiones sobre liderazgo y construcción de marca personal',
-      '[A COMPLETAR — notas o archivos personales destacados]',
-    ],
+    title: 'Acompañamiento comercial y dirección de marketing',
+    problemSolved:
+      'Resuelve la saturación de la dirección comercial atrapada en la urgencia operativa sin tiempo para liderar estrategia.',
+    targetOutcome:
+      'Busca instalar criterio continuo, tableros de decisión y coordinación real entre marketing y ventas semana a semana.',
+    ctaLabel: 'Agenda un diagnóstico',
+  },
+];
+
+// Proceso de trabajo en 4 pasos secuenciales
+export const WORK_PROCESS: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'Diagnóstico',
+    description:
+      'Auditamos tus canales de captación, mensajes, puntos de contacto y proceso comercial actual para detectar exactamente dónde se frena la venta.',
+  },
+  {
+    number: '02',
+    title: 'Plan de acción',
+    description:
+      'Definimos prioridades concretas, criterios de calificación, ajustes de contenido y secuencia comercial sin proponer tareas de relleno.',
+  },
+  {
+    number: '03',
+    title: 'Implementación',
+    description:
+      'Ordenamos embudo, guiones, seguimiento y arquitectura digital junto a tu equipo para que el sistema opere de forma repetible.',
+  },
+  {
+    number: '04',
+    title: 'Medición y ajuste',
+    description:
+      'Seguimos indicadores reales de consultas calificadas, propuestas estancadas y cierres para optimizar el rendimiento continuo.',
+  },
+];
+
+// Prueba social con placeholders explícitos (sin inventar clientes ni métricas)
+export const SOCIAL_PROOF_LOGOS: string[] = [
+  '[LOGO CLIENTE 01]',
+  '[LOGO CLIENTE 02]',
+  '[LOGO CLIENTE 03]',
+  '[LOGO CLIENTE 04]',
+];
+
+export const TESTIMONIALS: TestimonialSlot[] = [
+  {
+    id: 'testimonio-1',
+    quote:
+      '[TESTIMONIO REAL — Cita verificada del cliente sobre cómo ordenó su embudo y seguimiento comercial.]',
+    author: '[CASO REAL — Nombre, cargo y empresa]',
+    companyLogoLabel: '[LOGO CLIENTE]',
+  },
+  {
+    id: 'testimonio-2',
+    quote:
+      '[TESTIMONIO REAL — Experiencia verificada tras implementar diagnóstico y estrategia orientada a ventas.]',
+    author: '[CASO REAL — Nombre, cargo y empresa]',
+    companyLogoLabel: '[LOGO CLIENTE]',
   },
 ];
 
 export const PROJECTS: ProjectCase[] = [
   {
-    id: 'consultoria-estrategica',
-    category: 'negocios',
-    categoryLabel: 'Consultoría & Soluciones Digitales',
-    title: 'Consultoría Estratégica & Ecosistemas Digitales',
-    subtitle: 'Dirección integral para negocios en expansión',
-    role: 'Consultora Principal & Directora Estratégica',
+    id: 'caso-diagnostico',
+    category: 'diagnostico',
+    categoryLabel: 'Diagnóstico & Embudo',
+    title: '[CASO REAL] Auditoría de embudo y proceso comercial',
+    subtitle: '[LOGO CLIENTE] · Sector / Industria [A COMPLETAR]',
+    role: 'Diagnóstico estratégico y rediseño de flujo comercial',
     summary:
-      'Acompañamiento directo para empresas y marcas personales que buscan ordenar su propuesta de valor, profesionalizar su presencia tecnológica y convertir visibilidad en oportunidades comerciales.',
-    realResult: '[A COMPLETAR CON DATO REAL — métricas o hitos verificados del caso]',
+      'Espacio estructurado para documentar el problema inicial del cliente, los puntos de fuga detectados y las decisiones implementadas en el embudo.',
+    realResult: '[MÉTRICA VERIFICADA — variación real en tasa de cierre o consultas calificadas]',
     externalUrl: null,
-    externalLabel: '[A COMPLETAR — enlace o presentación oficial]',
+    externalLabel: '[CASO REAL — enlace a detalle]',
     imageSrc: '/assets/aistudio/mariacontenido.jpeg',
-    imageAlt: 'María Eljuri trabajando en consultoría estratégica y soluciones digitales',
-    isPendingData: false,
+    imageAlt: 'María Eljuri analizando métricas y embudos comerciales',
   },
   {
-    id: 'caso-estrategia-pendiente',
-    category: 'estrategia',
-    categoryLabel: 'Estrategia y creatividad',
-    title: '[A COMPLETAR CON CASO REAL] Reposicionamiento y dirección estratégica',
-    subtitle: '[A COMPLETAR — Cliente, industria o proyecto real]',
-    role: '[A COMPLETAR — Rol específico de María Eljuri]',
+    id: 'caso-contenido',
+    category: 'contenido',
+    categoryLabel: 'Contenido con intención de venta',
+    title: '[CASO REAL] Reordenamiento de mensaje y captación orgánica',
+    subtitle: '[LOGO CLIENTE] · Marca o equipo comercial [A COMPLETAR]',
+    role: 'Estrategia de contenido y conversión',
     summary:
-      'Bloque preparado para documentar un caso real de consultoría estratégica, arquitectura de marca o transformación digital con resultados comprobables.',
-    realResult: '[A COMPLETAR CON CASO REAL — resultado concreto o impacto medido]',
+      'Espacio preparado para mostrar cómo se pasó de publicaciones con interacción sin ventas a un sistema de contenido orientado a demanda real.',
+    realResult: '[MÉTRICA VERIFICADA — incremento real en oportunidades comerciales]',
     externalUrl: null,
-    externalLabel: '[A COMPLETAR — enlace al caso o documento]',
+    externalLabel: '[CASO REAL — enlace a detalle]',
     imageSrc: '/assets/aistudio/mariacobertura.jpeg',
-    imageAlt: 'María Eljuri en reunión ejecutiva de planificación estratégica',
-    isPendingData: true,
+    imageAlt: 'María Eljuri en mesa de trabajo revisando estrategia con equipo',
   },
   {
-    id: 'caso-influencers-pendiente',
-    category: 'influencers',
-    categoryLabel: 'Influencers y marcas',
-    title: '[A COMPLETAR CON CASO REAL] Alianza estratégica entre marca y creadores',
-    subtitle: '[A COMPLETAR — Marca, campaña o talento vinculado]',
-    role: '[A COMPLETAR — Estrategia, curaduría o dirección]',
+    id: 'caso-seguimiento',
+    category: 'seguimiento',
+    categoryLabel: 'Seguimiento & Dirección',
+    title: '[CASO REAL] Sistema de calificación y seguimiento comercial',
+    subtitle: '[LOGO CLIENTE] · Empresa de servicios o B2B [A COMPLETAR]',
+    role: 'Acompañamiento comercial y dirección de marketing',
     summary:
-      'Espacio reservado para presentar una colaboración real entre marcas y creadores de contenido: planteo estratégico, ejecución y resultados obtenidos.',
-    realResult: '[A COMPLETAR CON CASO REAL — alcance o retorno real verificado]',
+      'Bloque reservado para detallar la estandarización del seguimiento comercial y la recuperación de propuestas estancadas.',
+    realResult: '[MÉTRICA VERIFICADA — reducción de propuestas sin respuesta]',
     externalUrl: null,
-    externalLabel: '[A COMPLETAR — enlace a la campaña real]',
-    isPendingData: true,
+    externalLabel: '[CASO REAL — enlace a detalle]',
   },
 ];
 
@@ -151,8 +258,8 @@ export const UNIVERSE_GALLERY: UniverseItem[] = [
   {
     id: 'universo-estudio',
     label: 'Estudio & estrategia',
-    title: 'Sesiones de planificación y trabajo',
-    caption: 'Análisis, estructura de proyectos y dirección digital en escritorio.',
+    title: 'Sesiones de análisis y arquitectura comercial',
+    caption: 'Revisión de embudos, procesos de venta y dirección estratégica.',
     imageSrc: '/assets/aistudio/mariacontenido.jpeg',
     imageAlt: 'María Eljuri trabajando con laptop y cuaderno de notas en estudio',
     layoutClass: 'md:col-span-7 md:row-span-2',
@@ -160,9 +267,9 @@ export const UNIVERSE_GALLERY: UniverseItem[] = [
   },
   {
     id: 'universo-lifestyle-1',
-    label: 'Comunicación y presencia',
-    title: 'Agenda activa y dirección móvil',
-    caption: 'Seguimiento ágil de proyectos, reuniones y coordinación de equipos.',
+    label: 'Dirección activa',
+    title: 'Seguimiento cercano con marcas y equipos',
+    caption: 'Acompañamiento ágil y decisiones comerciales en tiempo real.',
     imageSrc: '/assets/aistudio/mariagrafico.jpeg',
     imageAlt: 'María Eljuri en retrato profesional con teléfono móvil',
     layoutClass: 'md:col-span-5',
@@ -170,17 +277,17 @@ export const UNIVERSE_GALLERY: UniverseItem[] = [
   },
   {
     id: 'universo-viajes-pendiente',
-    label: 'Viajes · [A COMPLETAR]',
-    title: 'Bitácora de viajes y arquitectura',
-    caption: '[A COMPLETAR CON FOTO REAL DE MARÍA — destinos, reuniones internacionales o inspiración cotidiana]',
+    label: 'Bitácora · [A COMPLETAR]',
+    title: 'Viajes y encuentros profesionales',
+    caption: '[A COMPLETAR CON FOTO REAL DE MARÍA — reuniones, charlas o viajes de trabajo]',
     layoutClass: 'md:col-span-5',
     isPendingPhoto: true,
   },
   {
     id: 'universo-equipo',
     label: 'Mesas de trabajo',
-    title: 'Consultoría y alianzas presenciales',
-    caption: 'Conversaciones estratégicas junto a clientes, equipos y socios.',
+    title: 'Auditorías y planificación junto a equipos',
+    caption: 'Alineación presencial entre dirección, marketing y ventas.',
     imageSrc: '/assets/aistudio/mariacobertura.jpeg',
     imageAlt: 'María Eljuri dirigiendo una reunión estratégica de negocios',
     layoutClass: 'md:col-span-6',
@@ -189,8 +296,8 @@ export const UNIVERSE_GALLERY: UniverseItem[] = [
   {
     id: 'universo-backstage-pendiente',
     label: 'Detrás de escena · [A COMPLETAR]',
-    title: 'Backstage de consultoría y eventos',
-    caption: '[A COMPLETAR CON FOTO REAL DE MARÍA — conferencias, rodajes o procesos creativos]',
+    title: 'Sesiones y talleres comerciales',
+    caption: '[A COMPLETAR CON FOTO REAL DE MARÍA — workshops o trabajo con equipos]',
     layoutClass: 'md:col-span-6',
     isPendingPhoto: true,
   },

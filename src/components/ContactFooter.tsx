@@ -2,41 +2,75 @@ import { FormEvent, useState } from 'react';
 import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { BRAND_CHANNELS, BRAND_IDENTITY } from '../data/editorialContent';
 
+// Incluye CTA Final de conversión, sección de contacto directo y footer en Carbón
 export function ContactFooter() {
   const [name, setName] = useState('');
-  const [topic, setTopic] = useState('Consultoría estratégica');
+  const [topic, setTopic] = useState('Diagnóstico de embudo y proceso comercial');
   const [message, setMessage] = useState('');
   const [openedNotice, setOpenedNotice] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const composed = `Hola María, soy ${name.trim()}. Te escribo por: ${topic}. ${message.trim()}`;
-    const targetUrl = `https://wa.me/5491125953981?text=${encodeURIComponent(composed)}`;
+    const composed = `Hola María, soy ${name.trim()}. Solicito revisar mi caso sobre: ${topic}. ${message.trim()}`;
+    const targetUrl = `${BRAND_CHANNELS.whatsappBase}?text=${encodeURIComponent(composed)}`;
     window.open(targetUrl, '_blank', 'noopener,noreferrer');
     setOpenedNotice(true);
   };
 
   return (
     <>
+      {/* 7. CTA FINAL DE CONVERSIÓN */}
+      <section className="bg-[var(--color-carbon)] text-[var(--color-blanco)] py-16 lg:py-20 border-t border-[var(--color-taupe)]/25">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-6">
+          <p className="font-display text-xs sm:text-sm tracking-[0.06em] text-[var(--color-taupe)] font-semibold uppercase">
+            Siguiente paso
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--color-blanco)] leading-[1.14]">
+            ¿Quieres saber dónde se está frenando tu proceso comercial? Agenda un diagnóstico.
+          </h2>
+          <p className="font-sans text-base text-[var(--color-blanco)]/75 max-w-2xl mx-auto leading-relaxed">
+            Revisamos tu embudo actual, tus mensajes de captación y tus puntos de seguimiento para darte claridad antes de seguir invirtiendo sin retorno.
+          </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={BRAND_CHANNELS.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-sm font-semibold hover:bg-[var(--color-bordo-hover)] transition-colors whitespace-nowrap"
+            >
+              Agenda un diagnóstico
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="#contacto"
+              className="inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-[var(--color-taupe)]/50 text-[var(--color-blanco)] font-display text-sm font-semibold hover:border-[var(--color-blanco)] transition-colors whitespace-nowrap"
+            >
+              Solicita una auditoría
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACTO DIRECTO */}
       <section
         id="contacto"
-        className="bg-[var(--color-blanco)] py-20 lg:py-28 border-t border-[var(--color-taupe)]/35"
+        className="bg-[var(--color-beige)] py-20 lg:py-28 border-t border-[var(--color-taupe)]/35"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Canales directos */}
             <div className="lg:col-span-6 space-y-6">
               <p className="font-display text-xs sm:text-sm tracking-[0.06em] text-[var(--color-bordo)] font-semibold uppercase">
-                Contacto
+                Contacto directo
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--color-carbon)] font-bold leading-[1.12]">
-                Conversemos sobre tu proyecto o próxima colaboración
+                Hablemos de tu embudo y revisemos tu caso
               </h2>
               <p className="font-sans text-base text-[var(--color-carbon)]/80 leading-relaxed max-w-lg">
-                Si buscas consultoría estratégica, soluciones digitales para tu negocio o desarrollar alianzas entre marcas y creadores, podemos conversar directamente por aquí.
+                Escríbeme por WhatsApp o completa el formulario para coordinar un diagnóstico inicial enfocado en ventas y procesos comerciales.
               </p>
 
-              <div className="pt-4 border-t border-[var(--color-taupe)]/35 space-y-4 font-sans text-sm">
+              <div className="pt-4 border-t border-[var(--color-taupe)]/40 space-y-4 font-sans text-sm">
                 <a
                   href={BRAND_CHANNELS.whatsappUrl}
                   target="_blank"
@@ -44,17 +78,17 @@ export function ContactFooter() {
                   className="flex items-center justify-between gap-4 py-2 text-[var(--color-carbon)] hover:text-[var(--color-bordo)] transition-colors group"
                 >
                   <span className="flex items-center gap-3">
-                    <MessageCircle className="w-4 h-4 text-[var(--color-bordo)] shrink-0" />
+                    <MessageCircle className="w-4 h-4 text-[var(--color-bordo)] shrink-0" aria-hidden="true" />
                     <span>
                       <strong className="font-semibold">WhatsApp directo:</strong>{' '}
                       {BRAND_CHANNELS.whatsappDisplay}
                     </span>
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--color-bordo)] opacity-75 group-hover:opacity-100" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--color-bordo)] opacity-75 group-hover:opacity-100" aria-hidden="true" />
                 </a>
 
                 <div className="flex items-center gap-3 py-2 text-[var(--color-carbon)]/80">
-                  <Instagram className="w-4 h-4 text-[var(--color-bordo)] shrink-0" />
+                  <Instagram className="w-4 h-4 text-[var(--color-bordo)] shrink-0" aria-hidden="true" />
                   <span>
                     <strong className="font-semibold text-[var(--color-carbon)]">Instagram:</strong>{' '}
                     <span className="text-[var(--color-bordo)]">{BRAND_CHANNELS.instagramLabel}</span>
@@ -62,7 +96,7 @@ export function ContactFooter() {
                 </div>
 
                 <div className="flex items-center gap-3 py-2 text-[var(--color-carbon)]/80">
-                  <Mail className="w-4 h-4 text-[var(--color-bordo)] shrink-0" />
+                  <Mail className="w-4 h-4 text-[var(--color-bordo)] shrink-0" aria-hidden="true" />
                   <span>
                     <strong className="font-semibold text-[var(--color-carbon)]">Correo oficial:</strong>{' '}
                     <span className="text-[var(--color-bordo)]">{BRAND_CHANNELS.emailLabel}</span>
@@ -70,21 +104,21 @@ export function ContactFooter() {
                 </div>
 
                 <div className="flex items-center gap-3 py-2 text-[var(--color-carbon)]/75">
-                  <MapPin className="w-4 h-4 text-[var(--color-taupe)] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[var(--color-taupe)] shrink-0" aria-hidden="true" />
                   <span>{BRAND_CHANNELS.locationLabel}</span>
                 </div>
               </div>
             </div>
 
-            {/* Formulario de contacto directo a WhatsApp */}
+            {/* Formulario directo a WhatsApp */}
             <div className="lg:col-span-6">
-              <div className="bg-[var(--color-marfil)] rounded-3xl p-7 sm:p-10 border border-[var(--color-taupe)]/40 space-y-6">
+              <div className="bg-[var(--color-blanco)] rounded-3xl p-7 sm:p-10 border border-[var(--color-taupe)]/40 space-y-6">
                 <div>
                   <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--color-carbon)]">
-                    Enviar un mensaje directo
+                    Solicitar auditoría inicial
                   </h3>
                   <p className="font-sans text-sm text-[var(--color-carbon)]/70 mt-1">
-                    Se abrirá WhatsApp con tu consulta redactada para conversar directamente.
+                    Completa tus datos y se abrirá WhatsApp con tu consulta redactada.
                   </p>
                 </div>
 
@@ -94,7 +128,7 @@ export function ContactFooter() {
                       htmlFor="contact-name"
                       className="block font-display text-xs font-semibold text-[var(--color-carbon)]/80 mb-1.5"
                     >
-                      Nombre o empresa
+                      Nombre y empresa
                     </label>
                     <input
                       id="contact-name"
@@ -102,8 +136,8 @@ export function ContactFooter() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Tu nombre o el de tu empresa"
-                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-blanco)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] placeholder:text-[var(--color-carbon)]/40 focus:outline-none focus:border-[var(--color-bordo)]"
+                      placeholder="Tu nombre y el de tu empresa"
+                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-marfil)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] placeholder:text-[var(--color-carbon)]/40 focus:outline-none focus:border-[var(--color-bordo)]"
                     />
                   </div>
 
@@ -112,23 +146,25 @@ export function ContactFooter() {
                       htmlFor="contact-topic"
                       className="block font-display text-xs font-semibold text-[var(--color-carbon)]/80 mb-1.5"
                     >
-                      Motivo de contacto
+                      ¿Qué necesitas destrabar primero?
                     </label>
                     <select
                       id="contact-topic"
                       value={topic}
                       onChange={(e) => setTopic(e.target.value)}
-                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-blanco)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] focus:outline-none focus:border-[var(--color-bordo)]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-marfil)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] focus:outline-none focus:border-[var(--color-bordo)]"
                     >
-                      <option value="Consultoría estratégica">Consultoría estratégica</option>
-                      <option value="Soluciones digitales y negocio">
-                        Soluciones digitales y negocio
+                      <option value="Diagnóstico de embudo y proceso comercial">
+                        Diagnóstico de embudo y proceso comercial
                       </option>
-                      <option value="Colaboración entre influencers y marcas">
-                        Colaboración entre influencers y marcas
+                      <option value="Estrategia de contenido con intención de venta">
+                        Estrategia de contenido con intención de venta
                       </option>
-                      <option value="Prensa, charlas u otro proyecto">
-                        Prensa, charlas u otro proyecto
+                      <option value="Procesos de seguimiento y calificación de prospectos">
+                        Procesos de seguimiento y calificación de prospectos
+                      </option>
+                      <option value="Acompañamiento comercial y dirección de marketing">
+                        Acompañamiento comercial y dirección de marketing
                       </option>
                     </select>
                   </div>
@@ -138,7 +174,7 @@ export function ContactFooter() {
                       htmlFor="contact-message"
                       className="block font-display text-xs font-semibold text-[var(--color-carbon)]/80 mb-1.5"
                     >
-                      Cuéntame brevemente tu proyecto
+                      Breve contexto de tu situación
                     </label>
                     <textarea
                       id="contact-message"
@@ -146,8 +182,8 @@ export function ContactFooter() {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="¿Qué objetivo o idea quieres trabajar?"
-                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-blanco)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] placeholder:text-[var(--color-carbon)]/40 focus:outline-none focus:border-[var(--color-bordo)]"
+                      placeholder="¿Dónde sientes que se pierden hoy tus oportunidades?"
+                      className="w-full px-4 py-3 rounded-2xl bg-[var(--color-marfil)] border border-[var(--color-taupe)]/45 text-sm text-[var(--color-carbon)] placeholder:text-[var(--color-carbon)]/40 focus:outline-none focus:border-[var(--color-bordo)]"
                     />
                   </div>
 
@@ -155,13 +191,13 @@ export function ContactFooter() {
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-sm font-semibold hover:bg-[var(--color-bordo-hover)] transition-colors"
                   >
-                    Continuar por WhatsApp
-                    <ArrowUpRight className="w-4 h-4" />
+                    Quiero revisar mi caso
+                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </button>
 
                   {openedNotice && (
                     <p className="text-xs text-[var(--color-bordo)] text-center font-medium">
-                      Se abrió una nueva pestaña hacia WhatsApp con tu mensaje listo para enviar.
+                      Se abrió una nueva pestaña hacia WhatsApp con tu consulta lista para enviar.
                     </p>
                   )}
                 </form>
@@ -171,7 +207,7 @@ export function ContactFooter() {
         </div>
       </section>
 
-      {/* Pie de página en Carbón con textos blancos y detalles en Taupe */}
+      {/* Pie de página en Carbón */}
       <footer className="bg-[var(--color-carbon)] text-[var(--color-blanco)] py-14 border-t border-[var(--color-taupe)]/25">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--color-taupe)]/20">
@@ -185,7 +221,7 @@ export function ContactFooter() {
                 </span>
               </a>
               <p className="font-sans text-sm text-[var(--color-blanco)]/75 max-w-sm leading-relaxed pt-1">
-                Consultoría estratégica, desarrollo de negocios digitales, alianzas entre marcas y creadores y visión empresarial contemporánea.
+                Consultoría de marketing, diagnóstico de embudos y ordenamiento de procesos comerciales para convertir demanda en ventas reales.
               </p>
             </div>
 
@@ -200,23 +236,23 @@ export function ContactFooter() {
                   </a>
                 </li>
                 <li>
-                  <a href="#sobre-mi" className="hover:text-[var(--color-blanco)] transition-colors">
-                    Sobre mí
+                  <a href="#diagnostico" className="hover:text-[var(--color-blanco)] transition-colors">
+                    Diagnóstico
                   </a>
                 </li>
                 <li>
-                  <a href="#que-hago" className="hover:text-[var(--color-blanco)] transition-colors">
-                    Qué hago
+                  <a href="#servicios" className="hover:text-[var(--color-blanco)] transition-colors">
+                    Servicios
+                  </a>
+                </li>
+                <li>
+                  <a href="#proceso" className="hover:text-[var(--color-blanco)] transition-colors">
+                    Proceso
                   </a>
                 </li>
                 <li>
                   <a href="#proyectos" className="hover:text-[var(--color-blanco)] transition-colors">
-                    Proyectos
-                  </a>
-                </li>
-                <li>
-                  <a href="#mi-universo" className="hover:text-[var(--color-blanco)] transition-colors">
-                    Mi universo
+                    Casos y prueba social
                   </a>
                 </li>
               </ul>
