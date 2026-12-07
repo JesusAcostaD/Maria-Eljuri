@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BRAND_IDENTITY } from '../data/editorialContent';
 
 const NAV_ITEMS = [
   { label: 'Inicio', href: '#inicio' },
@@ -14,37 +15,42 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#1C1917]/10">
+    <header className="sticky top-0 z-40 bg-[var(--color-marfil)]/95 backdrop-blur-md border-b border-[var(--color-taupe)]/35">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-6">
-        {/* Zona 1: Marca principal única */}
+        {/* Zona 1: Logotipo tipográfico Manrope */}
         <a
           href="#inicio"
-          className="font-editorial text-2xl sm:text-[1.75rem] font-semibold tracking-tight text-[#1A1215] whitespace-nowrap shrink-0"
+          className="flex flex-col justify-center whitespace-nowrap shrink-0 group"
         >
-          María Eljuri
+          <span className="font-display text-base sm:text-lg font-bold tracking-[0.06em] text-[var(--color-carbon)] leading-none">
+            {BRAND_IDENTITY.name}
+          </span>
+          <span className="font-display text-[8px] sm:text-[9px] font-medium tracking-[0.12em] text-[var(--color-bordo)] leading-tight mt-1">
+            {BRAND_IDENTITY.subtitle}
+          </span>
         </a>
 
-        {/* Zona 2: Navegación editorial limpia */}
+        {/* Zona 2: Navegación en Manrope */}
         <nav
           aria-label="Navegación principal"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#1C1917]/80"
+          className="hidden lg:flex items-center gap-7 font-display text-sm font-medium text-[var(--color-carbon)]/80"
         >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[#5C1A28] hover:text-[#5C1A28] transition-colors duration-200"
+              className="whitespace-nowrap shrink-0 py-1 border-b border-transparent hover:border-[var(--color-bordo)] hover:text-[var(--color-bordo)] transition-colors duration-200"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Zona 3: Acción primaria única */}
+        {/* Zona 3: Acción primaria en Bordó suave */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contacto"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#5C1A28] text-[#FAF7F2] text-xs font-medium tracking-wide hover:bg-[#47121E] transition-colors duration-200 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-xs font-semibold tracking-wide hover:bg-[var(--color-bordo-hover)] transition-colors duration-200 whitespace-nowrap shrink-0"
           >
             Contacto directo
           </a>
@@ -54,7 +60,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2.5 rounded-full border border-[#1C1917]/15 text-[#1C1917] hover:border-[#5C1A28] hover:text-[#5C1A28] transition-colors"
+            className="lg:hidden p-2.5 rounded-full border border-[var(--color-taupe)]/50 text-[var(--color-carbon)] hover:border-[var(--color-bordo)] hover:text-[var(--color-bordo)] transition-colors"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -63,13 +69,13 @@ export function Navbar() {
 
       {/* Menú móvil desplegable */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#FAF7F2] border-t border-[#1C1917]/10 px-5 py-5 space-y-2">
+        <div className="lg:hidden bg-[var(--color-marfil)] border-t border-[var(--color-taupe)]/35 px-5 py-5 space-y-2">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 text-base font-medium text-[#1C1917] hover:text-[#5C1A28] transition-colors border-b border-[#1C1917]/5 last:border-b-0"
+              className="block py-2.5 font-display text-base font-medium text-[var(--color-carbon)] hover:text-[var(--color-bordo)] transition-colors border-b border-[var(--color-taupe)]/20 last:border-b-0"
             >
               {item.label}
             </a>
@@ -78,7 +84,7 @@ export function Navbar() {
             <a
               href="#contacto"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center px-5 py-3 rounded-full bg-[#5C1A28] text-[#FAF7F2] text-sm font-medium"
+              className="inline-flex w-full items-center justify-center px-5 py-3 rounded-full bg-[var(--color-bordo)] text-[var(--color-blanco)] font-display text-sm font-semibold"
             >
               Contacto directo
             </a>

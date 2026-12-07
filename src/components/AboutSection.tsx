@@ -1,57 +1,64 @@
 export function AboutSection() {
   return (
-    <section id="sobre-mi" className="bg-[#F4EFE8] py-20 lg:py-28 border-t border-[#1C1917]/10">
+    <section
+      id="sobre-mi"
+      className="bg-[var(--color-beige)] py-20 lg:py-28 border-t border-[var(--color-taupe)]/35"
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Retrato cotidiano en estudio */}
+          {/* Retrato profesional en estudio */}
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-[#FAF7F2]">
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-[var(--color-blanco)] border border-[var(--color-taupe)]/35">
               <img
                 src="/assets/aistudio/mariacontenido.jpeg"
-                alt="María Eljuri trabajando en sus proyectos digitales"
+                alt="María Eljuri trabajando en consultoría estratégica y soluciones digitales"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-top rounded-3xl"
               />
             </div>
           </div>
 
-          {/* Presentación cercana en primera persona */}
+          {/* Presentación en primera persona */}
           <div className="lg:col-span-7 space-y-6">
-            <p className="text-xs sm:text-sm tracking-wide text-[#5C1A28] font-medium">
+            <p className="font-display text-xs sm:text-sm tracking-[0.06em] text-[var(--color-bordo)] font-semibold uppercase">
               Sobre mí
             </p>
 
-            <h2 className="font-editorial text-3xl sm:text-5xl text-[#1A1215] font-semibold leading-[1.12] max-w-2xl">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[var(--color-carbon)] font-bold leading-[1.14] max-w-2xl">
               Soy María. Leo oportunidades donde otros solo ven ruido digital.
             </h2>
 
-            <div className="space-y-4 text-base text-[#1C1917]/80 leading-[1.75] max-w-2xl">
+            <div className="font-sans space-y-4 text-base text-[var(--color-carbon)]/80 leading-[1.75] max-w-2xl">
               <p>
-                Durante años combiné creatividad, estrategia digital y ejecución comercial trabajando con negocios de distintas industrias. En ese camino entendí algo clave: una buena estética sin criterio comercial se diluye rápido, y una estrategia rígida sin sensibilidad editorial nunca termina de conectar.
+                Durante años he unido estrategia empresarial, creatividad y soluciones digitales acompañando marcas y proyectos de distintas industrias. En ese recorrido confirmé que una estética cuidada sin dirección comercial pierde fuerza, y que una estrategia técnica sin sensibilidad de marca no logra conectar.
               </p>
               <p>
-                Por eso mi trabajo vive exactamente en ese cruce. Detecto qué hace única a una idea o a una persona, le doy estructura digital y construyo proyectos que se sienten propios, elegantes y rentables. Desde ahí fundé{' '}
+                Por eso mi trabajo se enfoca en ese punto de equilibrio: detectar qué vuelve único a un negocio o a una idea, darle arquitectura digital y construir{' '}
                 <a
                   href="#proyectos"
-                  className="text-[#5C1A28] font-medium underline underline-offset-4 decoration-[#5C1A28]/40 hover:decoration-[#5C1A28]"
+                  className="text-[var(--color-bordo)] font-semibold underline underline-offset-4 decoration-[var(--color-taupe)] hover:decoration-[var(--color-bordo)] transition-colors"
                 >
-                  Innova.ar
-                </a>
-                , mi estudio de estrategia y contenido, y hoy impulso además alianzas con creadores y proyectos personales.
+                  proyectos y alianzas
+                </a>{' '}
+                con estructura clara, identidad sólida y proyección comercial.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[#1C1917]/10 grid sm:grid-cols-2 gap-6 max-w-2xl">
-              <div>
-                <p className="text-xs font-medium text-[#5C1A28]">Cómo miro un proyecto</p>
-                <p className="text-sm text-[#1C1917]/75 mt-1.5 leading-relaxed">
-                  Primero la verdad de la marca y su oportunidad de negocio; después la estética, el relato y los canales.
+            <div className="pt-4 border-t border-[var(--color-taupe)]/40 grid sm:grid-cols-2 gap-6 max-w-2xl">
+              <div className="bg-[var(--color-blanco)] rounded-2xl p-5 border border-[var(--color-taupe)]/30">
+                <p className="font-display text-xs font-semibold text-[var(--color-bordo)] uppercase tracking-wider">
+                  Criterio de trabajo
+                </p>
+                <p className="font-sans text-sm text-[var(--color-carbon)]/80 mt-2 leading-relaxed">
+                  Primero la verdad del negocio y su oportunidad comercial; después el diseño del ecosistema, el mensaje y la ejecución.
                 </p>
               </div>
-              <div>
-                <p className="text-xs font-medium text-[#5C1A28]">Nota personal · [A COMPLETAR]</p>
-                <p className="text-sm text-[#1C1917]/75 mt-1.5 leading-relaxed">
-                  [A COMPLETAR — Breve historia personal, ciudad de origen o hito que María quiera destacar aquí.]
+              <div className="bg-[var(--color-blanco)] rounded-2xl p-5 border border-[var(--color-taupe)]/30">
+                <p className="font-display text-xs font-semibold text-[var(--color-bordo)] uppercase tracking-wider">
+                  Nota personal · [A COMPLETAR]
+                </p>
+                <p className="font-sans text-sm text-[var(--color-carbon)]/80 mt-2 leading-relaxed">
+                  [A COMPLETAR — Breve trayectoria personal, formación o hito que María quiera destacar aquí.]
                 </p>
               </div>
             </div>

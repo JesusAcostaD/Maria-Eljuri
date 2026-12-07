@@ -1,36 +1,78 @@
 @import "tailwindcss";
 
-@theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+:root {
+  --color-marfil: #F7F4EF;
+  --color-carbon: #252321;
+  --color-taupe: #A89583;
+  --color-bordo: #80515A;
+  --color-bordo-hover: #6B424A;
+  --color-beige: #E8E0D7;
+  --color-blanco: #FFFFFF;
 
-  --color-cream: #FAF7F2;
-  --color-linen: #F4EFE8;
-  --color-ink: #1C1917;
-  --color-plum: #1A1215;
-  --color-burgundy: #5C1A28;
-  --color-burgundy-dark: #47121E;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-marfil: #F7F4EF;
+  --color-carbon: #252321;
+  --color-taupe: #A89583;
+  --color-bordo: #80515A;
+  --color-beige: #E8E0D7;
+  --color-blanco: #FFFFFF;
 }
 
 @layer base {
   html {
-    font-family: var(--font-sans);
-    background-color: #FAF7F2;
-    color: #1C1917;
+    font-family: var(--font-body);
+    background-color: var(--color-marfil);
+    color: var(--color-carbon);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-marfil);
+    color: var(--color-carbon);
   }
 
   h1,
   h2,
   h3,
-  .font-editorial {
-    font-family: var(--font-serif);
+  h4,
+  nav,
+  button,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
 
   button,
   a {
-    outline-color: #5C1A28;
+    outline-color: var(--color-bordo);
   }
+}
+
+@keyframes subtleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-subtle-in {
+  animation: subtleFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
